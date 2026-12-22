@@ -6,7 +6,7 @@ import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 	<div
 		transition:persist
 		id="backdrop"
-		class="invisible fixed top-0 left-0 z-50 flex h-screen w-full justify-center bg-black/50 p-6 backdrop-blur-xs"
+		class="hidden fixed top-0 left-0 z-50 h-screen w-full justify-center bg-black/50 p-6 backdrop-blur-xs"
 	>
 		<div
 			id="pagefind-container"
@@ -38,8 +38,8 @@ function openPagefind() {
 	setTimeout(() => {
 		search?.focus();
 	}, 0);
-	backdrop?.classList.remove("invisible");
-	backdrop?.classList.add("visible");
+	backdrop?.classList.remove("hidden");
+	backdrop?.classList.add("flex");
 }
 
 function closePagefind() {
@@ -48,8 +48,8 @@ function closePagefind() {
 		search.value = "";
 		search.dispatchEvent(new Event("input", { bubbles: true }));
 	}
-	backdrop?.classList.remove("visible");
-	backdrop?.classList.add("invisible");
+	backdrop?.classList.remove("flex");
+	backdrop?.classList.add("hidden");
 }
 
 document.addEventListener("keydown", (e) => {
