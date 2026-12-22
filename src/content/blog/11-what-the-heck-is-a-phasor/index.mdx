@@ -1,6 +1,6 @@
 ---
 title: "1 - what the heck is a phasor? - your introduction to ac circuit analysis"
-description: "an introduction to phasors, phase vectors."
+description: "how phasors simplify sinusoidal ac circuit analysis."
 date: "2025-4-25"
 draft: false
 tags:
@@ -19,9 +19,9 @@ import Latex from "@/components/Latex.astro";
 
 ## introduction
 
-this week, i've started covering phasors for my friends in the electrical and electronics engineering program, and every time i revisit this topic, i'm reminded just how fun the whole concept is. phasors might not seem intuitive at first glance, but once the idea clicks, it's like someone switched the lights on in an otherwise cluttered room.
+this week, i started teaching phasors to friends in the electrical and electronics engineering program. i enjoy revisiting them because a small change in how we represent a signal makes circuit analysis much easier.
 
-let me walk through how i usually approach this topic - both for my friends and for my own sanity.
+here's how i explain them.
 
 ---
 
@@ -29,15 +29,15 @@ let me walk through how i usually approach this topic - both for my friends and 
 
 in ac circuit analysis, we deal with voltages and currents that vary sinusoidally with time - like <Latex formula="v(t) = V_m\cos (\omega t + \theta)" />. these expressions are everywhere, and while they're not terribly complex, they get annoying fast when you're trying to add them, multiply them, or solve differential equations involving them.
 
-calculus can technically handle it all — but it becomes a slog. that's where phasors come in.
+phasors let us replace much of that calculus with algebra.
 
 ---
 
 ## what a phasor actually is
 
-a phasor is a complex number representation of a sinusoidal signal. but not just any sinusoid — it only works for steady-state sinusoidal signals with the same frequency.
+a phasor is a complex number that represents a sinusoidal signal's amplitude and phase. when we use phasors together in circuit equations, we assume sinusoidal steady state at one frequency.
 
-instead of thinking of a cosine wave as a time-varying function, we shift our perspective. we represent it as a rotating vector (or a "frozen" vector, depending on the point of view) in the complex plane. it's completely defined by its amplitude and phase angle, and we ignore the time part during analysis.
+we leave out the shared time factor during analysis and keep the amplitude and phase angle. you can picture the result as an arrow in the complex plane.
 
 so, something like:
 
@@ -57,24 +57,22 @@ no time variable. no cosine. just a magnitude and a phase. and it works because 
 
 ## why bother?
 
-the real payoff is in the math. once you're in the phasor domain, circuit laws — ohm's law, kvl, kcl - work just like in dc circuits, but with complex numbers. differentiation becomes multiplication by <Latex formula="j\omega" />, and integration becomes division. it turns the entire analysis into algebra.
+in the phasor domain, ohm's law, kvl, and kcl work with complex numbers. differentiation becomes multiplication by <Latex formula="j\omega" />, and integration becomes division by <Latex formula="j\omega" />.
 
-it's clean, efficient, and saves a ton of time, especially once things scale up to larger systems.
+that saves time, especially in larger circuits.
 
 ---
 
 ## teaching this
 
-when i teach this, i don't start with the formalism. i try to let people _feel_ why we need phasors — by throwing them a few ac circuits and asking them to analyze them the hard way. then i show how phasors flatten that hill.
+when i teach this, i start with an ac circuit and ask people to solve it in the time domain. then we solve it again with phasors, so they can see which steps become simpler.
 
 there's always a moment when someone in the room says something like, "wait, is that _all_ we have to do?" that's when i know the idea has landed. it's a beautiful moment, and it makes all the effort worth it.
 
-so please, if you are learning this stuff, don't skip the hard work and try to analyze an ac circuit with hard way and try again with phasors. it's the best part.
+if you're learning this, solve a circuit in the time domain first. then solve it with phasors and compare the steps.
 
 ---
 
 ## next up
 
-from here, we'll go deeper into phasor algebra — adding, subtracting, and multiplying phasors — and eventually apply them to higher-order rlc circuits. but the big mental shift has already happened: going from the time domain to the frequency domain, and learning to see oscillations not just as squiggly lines, but as geometric relationships.
-
-it's a beautiful trick. and like a lot of beautiful things in engineering, it starts with a clever reframe.
+next, we'll add, subtract, multiply, and divide phasors. later, we'll apply them to rlc circuits.

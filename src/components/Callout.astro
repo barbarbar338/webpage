@@ -2,16 +2,24 @@
 interface Props {
 	type?: "default" | "success" | "info" | "warning" | "error";
 }
-const { type = "default" } = Astro.props;
+const { type = "default" } = Astro.props as Props;
+
 let emoji = "💡";
-if (type === "info") {
-	emoji = "ℹ️";
-} else if (type === "warning") {
-	emoji = "⚠️";
-} else if (type === "error") {
-	emoji = "🚨";
-} else if (type === "success") {
-	emoji = "✅";
+switch (type) {
+	case "info":
+		emoji = "ℹ️";
+		break;
+	case "warning":
+		emoji = "⚠️";
+		break;
+	case "error":
+		emoji = "🚨";
+		break;
+	case "success":
+		emoji = "✅";
+		break;
+	default:
+		emoji = "💡";
 }
 
 const baseClasses = "relative my-4 flex rounded border p-3";

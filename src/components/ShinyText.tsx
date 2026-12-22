@@ -2,7 +2,7 @@
 	Installed from https://reactbits.dev/ts/tailwind/
 */
 
-import React from "react";
+import type React from "react";
 
 interface ShinyTextProps {
 	text: string;

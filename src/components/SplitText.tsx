@@ -49,9 +49,7 @@ const SplitText: React.FC<SplitTextProps> = ({
 			{ threshold, rootMargin },
 		);
 
-		if (ref.current) {
-			observer.observe(ref.current);
-		}
+		if (ref.current) observer.observe(ref.current);
 
 		return () => observer.disconnect();
 	}, [threshold, rootMargin]);
@@ -90,6 +88,7 @@ const SplitText: React.FC<SplitTextProps> = ({
 		>
 			{words.map((word, wordIndex) => (
 				<span
+					// biome-ignore lint/suspicious/noArrayIndexKey: Text positions stay fixed during the animation.
 					key={wordIndex}
 					style={{ display: "inline-block", whiteSpace: "nowrap" }}
 				>

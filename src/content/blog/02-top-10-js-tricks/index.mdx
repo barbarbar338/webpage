@@ -1,6 +1,6 @@
 ---
 title: "top 10 javascript tips & tricks"
-description: "10 awesome javascript tips & tricks that i've learned over years of experience to make your life easier."
+description: "10 javascript tips for clearer code and common tasks."
 date: "2021-12-25"
 draft: false
 tags:
@@ -14,13 +14,13 @@ tags:
 
 ## introduction
 
-in this post, i'm going to show you 10 awesome javascript tips & tricks that i've learned over years of experience to make your life easier. and it will help you become a better developer. so if you're interested, keep reading.
+here are 10 javascript tips i've picked up while coding. they cover names, built-in features, and common tasks.
 
 ## 1 - stop using "data" (or something random) as a variable name
 
 ```js
 function calculate(...numbers) {
-	const data = numbers.reduce((rev, curr) => prev + curr, 0);
+	const data = numbers.reduce((prev, curr) => prev + curr, 0);
 	return data;
 }
 
@@ -28,15 +28,15 @@ const data = calculate(2, 3, 6, 1);
 console.log(data); // 12
 ```
 
-be a little more descriptive when naming your variables. in the example above, of course, we can see at a glance that the "data" variable is the sum of numbers, but suppose this "data" nomenclature occurs in more than one place in a larger project. everything is mixed up!
+give variables names that explain what they hold. `data` is the sum here, so `sum` would be clearer. names matter more as a project grows.
 
 use meaningful prefixes when naming your variables:
 
-- if you are creating a function that does data discovery from scratch, make sure to add the `get` prefix to the name of this function. For example `get_user()`
-- if you are using a function to update data, start the name of that function with prefixes like `set` or `update`. For example `update_user()`
-- when naming your boolean values, add prefixes like `is`, `should`, `can` to the beginning. For example `can_speak = true`
+- if a function fetches data, a `get` prefix helps explain its purpose: `get_user()`.
+- if a function changes data, use `set` or `update`: `update_user()`.
+- for booleans, use a name that reads as a question: `is_ready`, `should_retry`, or `can_speak`.
 
-in short, people should understand what your named variables mean in one reading.
+readers need to understand a name without tracing every use of the variable.
 
 ## 2 - pass arguments as an object rather than one at a time
 
@@ -54,13 +54,12 @@ const person = {
 save_person(person);
 ```
 
-passing arguments as objects in functions is a logical move in many ways:
+an object is useful when a function takes several named values:
 
-- the order of the arguments is no longer important, you can make any order of arguments you want. This will both accelerate you and provide an environment for you to write better quality code.
-- the autocomplete will be easier and faster depending on the ide you are using.
-- it prevents you from passing unnecessary arguments when using the same function in multiple places in a large project.
+- property order doesn't matter.
+- your editor can suggest property names.
 
-below is an example of bad use of arguments.
+separate arguments are another option:
 
 ```js
 function save_person(id, name, favourites) {
@@ -76,24 +75,24 @@ const person = {
 save_person(person.id, person.name, person.favourites);
 ```
 
-as you can see, in this example we already have an object as a whole, but we need to pass all the elements of this object as arguments one by one which makes things seem messy.
+here, we already have a `person` object. passing it directly avoids listing each property again.
 
 ## 3 - use built-in features
 
 ```js
 function custom(number) {
-	return number.toString().replace(/\B(?=(\d{3})+(?!\d))/, "."); // Regexp? 🤢
+	return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); // Regexp? 🤢
 }
 
 function built_in(number) {
-	return new Intl.NumberFormat().format(number); // Built-in! 😍
+	return new Intl.NumberFormat("de-DE").format(number); // Built-in! 😍
 }
 
 console.log(custom(23476283)); // 23.476.283
 console.log(built_in(23476283)); // 23.476.283
 ```
 
-javascript offers you quite a lot of features. using these built-in features instead of creating a new function immediately will save you time and allow you to focus on your main project faster. ehen looking for a solution to your problem, you can use existing functions instead of creating a new function.
+check javascript's built-in features before writing a helper. `Intl.NumberFormat` handles number formatting, including locale-specific separators. this example uses `de-DE` so both functions print dots between groups of digits.
 
 ## 4 - removing duplicates from an array
 
@@ -103,13 +102,13 @@ const filtered = [...new Set(array)];
 console.log(filtered); // [ 1, 2, 3, true, "barış", false ]
 ```
 
-this trick is pretty simple. suppose you have a string containing numbers, strings and booleans and you want to make sure there are no duplicate items in this array. you can create a simple set for this and convert it to an array with the spread operator.
+to remove duplicate numbers, strings, and booleans from an array, create a set and spread its values into a new array. distinct objects remain distinct, even if their properties match.
 
 ## 5 - use generators to create sequential ids
 
 ```js
 const factory = (function* generator() {
-	let id = 0;
+	let id = 1;
 	while (true) {
 		yield id++;
 	}
@@ -124,13 +123,13 @@ console.log(next_id()); // 2
 console.log(next_id()); // 3
 ```
 
-generators introduced with es6 are a very useful feature that allows us to create not similar repetitive sequences.
+es6 generators can produce a sequence one value at a time.
 
-if you don't know what generators are, they are functions that employ lazy evaluation by making use of the yield keyword to process and return data, on-demand.
+when the function reaches `yield`, it returns a value and pauses. the next call to `.next()` resumes it.
 
-it may look like generator functions will burn CPU cycles in an infinite loop, however, generators describe a state machine, allowing transitions to forward states to occur through provided code (through subsequent yields). These transitions occur on-demand whenever the next method is called, hence the term lazy evaluation!
+the `while (true)` loop doesn't run continuously. it advances only when the caller requests another value.
 
-with this trick, you no longer have to rely on global/class-scoped variables to remember the state!
+the generator keeps its own counter. these ids are local to this instance; they aren't shared across processes or saved after a restart.
 
 ## 6 - waiting for multiple promises to resolve in parallel
 
@@ -152,7 +151,7 @@ Promise.all([promise_one, promise_two, promise_three]).then((result) => {
 });
 ```
 
-if you need to wait for multiple asynchronous processes to finish before performing another action, do not wait for them one at a time. you can use the `Promise.all(promise_like[])` method to run all asynchronous operations at the same time and continue your operation after they are all finished.
+if several independent operations can run at once, start them before awaiting their results. `Promise.all` waits for all of them and returns results in input order. if any promise rejects, the combined promise rejects too.
 
 ## 7 - pretty-print json
 
@@ -180,9 +179,9 @@ console.log(JSON.stringify(person, null, 4));
 
 `JSON.stringify(object, replacer, indent)`
 
-a simple yet very effective function for exporting readable json by supplying the amount of spaces to use for indentation in the third parameter.
+the third argument sets the number of spaces used for indentation.
 
-the second parameter is the replacer and it can either be a function which controls the stringifying process, or it can be an array, in which case it indicates the name of the properties that should be included in the stringified output.
+the second argument, `replacer`, can be a function that changes or filters values, or an array of property names to include. use `null` to keep the default behavior.
 
 ## 8 - use the optional chaining operator
 
@@ -195,17 +194,11 @@ const person = {
 };
 
 console.log(person.introduce()); // hello, my name is barış
-console.log(person.not_existing_method()); // error!!!
+// person.not_existing_method(); // throws a TypeError
 console.log(person.not_existing_method?.()); // undefined
 ```
 
-with optional chaining being supported in most browsers, it is easier to parse complex objects.
-
-previously, developers would resort to using either short-circuits or nested if statements in which they would compare against undefined.
-
-now, it is even easier (and cleaner!) to accomplish the same validation with the optional chaining operator.
-
-even better, you can even use optional chaining with expressions using bracket notation, or, if you have a deeply nested object, you can stack optional chaining operators to check for deeper properties.
+optional chaining stops an expression when the value before `?.` is `null` or `undefined`. it also works with bracket notation and method calls. in the example, the direct call throws because the method is missing, while `?.()` returns `undefined`. it doesn't check types: calling a present value that isn't a function still throws.
 
 ## 9 - be modular
 
@@ -213,25 +206,25 @@ even better, you can even use optional chaining with expressions using bracket n
 import { generator } from "./id_generator.js";
 
 const user = {
-	id: generator.next(), // 1
+	id: generator.next().value, // 1
 	name: "barış",
 	type: "premium",
 };
 
 const post1 = {
-	id: generator.next(), // 2
+	id: generator.next().value, // 2
 	title: "my awesome post!",
 	author: user,
 };
 
 const post2 = {
-	id: generator.next(), // 3
+	id: generator.next().value, // 3
 	title: "my second awesome post!",
 	author: user,
 };
 ```
 
-do not create the functions to serve just one purpose, try to handle multiple tasks with a single function. you don't need to create a special function for everything you need to do, just use the old one.
+keep each function focused on one task. put shared code in a module and import it where needed. here, `id_generator.js` exports a generator that starts at 1, and each call to `.next().value` gets the next id.
 
 ## 10 - time the execution of your code
 
@@ -254,12 +247,6 @@ for (let i = 0; i < 1e6; i++) {
 console.timeEnd("my_timer"); // my_timer: 27.902ms
 ```
 
-a priceless function for developers seeking to deliver high-performance code, the `.time` method takes a timer name as parameter and expects to be met with a call to `.timeEnd` in which the same timer name is supplied.
+`console.time` starts a timer with a name. `console.timeEnd` stops the timer with that name and prints the elapsed time.
 
-the `.timeEnd` method prints the elapsed time in milliseconds between the two function calls and it allows programmers to quickly observe the bottlenecks of their code and refactor with ease.
-
-this approach is much better than calculating the elapsed execution time manually, as it is built-in and widely supported across modern browsers.
-
-## thanks for reading
-
-thank you for taking your precious time to read this post. if you want to learn more javascript tips & tricks, i recommend you to visit my blog often.
+the time shown above is an example. your result depends on the machine and runtime.

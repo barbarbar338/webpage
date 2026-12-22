@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -13,14 +12,6 @@
 		"Liberation Mono", "Courier New", monospace;
 }
 
-/*
-	The default border color has changed to `currentColor` in Tailwind CSS v4,
-	so we've added these compatibility styles to make sure everything still
-	looks the same as it did with Tailwind CSS v3.
-
-	If we ever want to remove these styles, we need to add an explicit border
-	color utility to any element that depends on these defaults.
-*/
 @layer base {
 	*,
 	::after,
@@ -104,7 +95,6 @@ html.scrolled #back-to-top {
 	@apply pointer-events-auto opacity-100;
 }
 
-/* shiki config */
 pre {
 	@apply border border-black/15 py-5 dark:border-white/20;
 }
@@ -149,7 +139,6 @@ pre {
 	);
 }
 
-/* copy code button on codeblocks */
 .copy-code {
 	@apply absolute top-3 right-3 grid size-9 place-content-center rounded-sm border border-black/15 bg-neutral-100 text-center duration-300 ease-in-out dark:border-white/20 dark:bg-neutral-900;
 }

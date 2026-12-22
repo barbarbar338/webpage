@@ -6,11 +6,13 @@ type Props = {
 const { href } = Astro.props;
 ---
 
+<!-- biome-ignore lint/a11y/useAnchorContent: Callers supply the link text through the slot. -->
 <a
 	href={href}
 	class="not-prose group relative flex w-fit flex-nowrap rounded-sm border border-black/15 py-1.5 pr-3 pl-7 transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
 >
 	<svg
+		aria-hidden="true"
 		xmlns="http://www.w3.org/2000/svg"
 		viewBox="0 0 24 24"
 		class="absolute top-1/2 left-2 size-4 -translate-y-1/2 fill-none stroke-current stroke-2"

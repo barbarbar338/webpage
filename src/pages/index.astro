@@ -34,34 +34,29 @@ const blog = (await getCollection("blog"))
 			<div class="space-y-16">
 				<section>
 					<article class="space-y-4">
-						<span class="animate">
+						<div class="animate">
 							<p>
 								i'm an electrical and electronics engineering
 								student with a focus on power electronics and
 								sensors. outside of school, i work as a robotics
 								integrator, often programming cnc machines and
-								working with fanuc robots. i'm currently
-								sharpening my skills in the karel language and
-								robotics integration in manufacturing.
+								working with fanuc robots. i'm learning karel
+								and robotics integration for manufacturing.
 							</p>
 							<p>
-								on the software side, i' m into modern dev
-								stacks and system automation. i regularly use
-								github, linux, proxmox, docker, kubernetes, and
-								ansible for my homelab. my go-to tools include
+								i also work on software and system automation. i
+								use github, linux, proxmox, docker, kubernetes,
+								and ansible in my homelab. my tools include
 								rust, javascript, typescript, postgres, nestjs,
-								nextjs, and tailwind. i enjoy building clean,
-								scalable systems - and getting my hands dirty
-								with hardware.
+								nextjs, and tailwind. i enjoy building systems
+								and working with hardware.
 							</p>
-						</span>
+						</div>
 
-						<span class="animate">
+						<div class="animate">
 							<p>
-								i also run a growing youtube channel where i
-								share tutorials on coding, system
-								administration, and hardware projects - always
-								with a focus on hands-on, practical learning.
+								on youtube, i share tutorials on coding, system
+								administration, and hardware projects.
 							</p>
 
 							<p>
@@ -69,7 +64,7 @@ const blog = (await getCollection("blog"))
 								gaming or hacking away on a personal project
 								just for fun.
 							</p>
-						</span>
+						</div>
 					</article>
 				</section>
 
@@ -91,13 +86,11 @@ const blog = (await getCollection("blog"))
 						</Link>
 					</div>
 					<ul class="not-prose flex flex-col gap-4">
-						{
-							blog.map((post) => (
-								<li>
-									<ArrowCard entry={post} />
-								</li>
-							))
-						}
+						{blog.map((post) => (
+							<li>
+								<ArrowCard entry={post} />
+							</li>
+						))}
 					</ul>
 				</section>
 
@@ -107,26 +100,23 @@ const blog = (await getCollection("blog"))
 					</h2>
 					<article>
 						<p>
-							if you want to get in touch with me about something
-							or just to say hi, reach out on social media or send
-							me an email.
+							to ask a question or say hi, send me an email or
+							find me on social media.
 						</p>
 					</article>
 					<ul class="not-prose flex flex-wrap gap-2">
-						{
-							SOCIALS.map((SOCIAL) => (
-								<li class="flex gap-x-2 text-nowrap">
-									<Link
-										href={SOCIAL.HREF}
-										external
-										aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`}
-									>
-										{SOCIAL.NAME}
-									</Link>
-									{"/"}
-								</li>
-							))
-						}
+						{SOCIALS.map((SOCIAL) => (
+							<li class="flex gap-x-2 text-nowrap">
+								<Link
+									href={SOCIAL.HREF}
+									external
+									aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`}
+								>
+									{SOCIAL.NAME}
+								</Link>
+								{"/"}
+							</li>
+						))}
 						<li class="line-clamp-1">
 							<Link
 								href={`mailto:${SITE.EMAIL}`}

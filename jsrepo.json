@@ -1,7 +1,7 @@
 {
 	"$schema": "https://unpkg.com/jsrepo@1.47.1/schemas/project-config.json",
 	"configFiles": {},
-	"formatter": "prettier",
+	"formatter": "biome",
 	"includeTests": false,
 	"paths": {
 		"*": "./src/components",

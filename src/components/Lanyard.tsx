@@ -34,7 +34,7 @@ export const Status: FC = () => {
 	};
 
 	const getStatus = () => {
-		if (loading || !status || status.discord_status == "offline")
+		if (loading || !status || status.discord_status === "offline")
 			return "offline";
 
 		const filtered = status.activities

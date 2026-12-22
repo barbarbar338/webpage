@@ -15,11 +15,13 @@ import { SITE } from "@consts";
 			<div>&copy; {new Date().getFullYear()} • {SITE.TITLE}</div>
 			<div class="flex flex-wrap items-center gap-1.5">
 				<button
+					type="button"
 					id="light-theme-button"
 					aria-label="Light theme"
 					class="group flex size-9 items-center justify-center rounded-sm border border-black/15 hover:bg-black/5 focus-visible:bg-black/5 dark:border-white/20 dark:hover:bg-white/5 dark:focus-visible:bg-white/5"
 				>
 					<svg
+						aria-hidden="true"
 						xmlns="http://www.w3.org/2000/svg"
 						width="18"
 						height="18"
@@ -35,7 +37,11 @@ import { SITE } from "@consts";
 						<line x1="12" y1="1" x2="12" y2="3"></line>
 						<line x1="12" y1="21" x2="12" y2="23"></line>
 						<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-						<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"
+						<line
+							x1="18.36"
+							y1="18.36"
+							x2="19.78"
+							y2="19.78"
 						></line>
 						<line x1="1" y1="12" x2="3" y2="12"></line>
 						<line x1="21" y1="12" x2="23" y2="12"></line>
@@ -44,11 +50,13 @@ import { SITE } from "@consts";
 					</svg>
 				</button>
 				<button
+					type="button"
 					id="dark-theme-button"
 					aria-label="Dark theme"
 					class="group flex size-9 items-center justify-center rounded-sm border border-black/15 hover:bg-black/5 focus-visible:bg-black/5 dark:border-white/20 dark:hover:bg-white/5 dark:focus-visible:bg-white/5"
 				>
 					<svg
+						aria-hidden="true"
 						xmlns="http://www.w3.org/2000/svg"
 						width="18"
 						height="18"
@@ -66,11 +74,13 @@ import { SITE } from "@consts";
 					</svg>
 				</button>
 				<button
+					type="button"
 					id="system-theme-button"
 					aria-label="System theme"
 					class="group flex size-9 items-center justify-center rounded-sm border border-black/15 hover:bg-black/5 focus-visible:bg-black/5 dark:border-white/20 dark:hover:bg-white/5 dark:focus-visible:bg-white/5"
 				>
 					<svg
+						aria-hidden="true"
 						xmlns="http://www.w3.org/2000/svg"
 						width="18"
 						height="18"
@@ -82,7 +92,13 @@ import { SITE } from "@consts";
 						stroke-linejoin="round"
 						class="transition-colors duration-300 ease-in-out group-hover:animate-pulse group-hover:stroke-black group-focus-visible:animate-pulse group-focus-visible:stroke-black dark:group-hover:stroke-white dark:group-focus-visible:stroke-white"
 					>
-						<rect x="2" y="3" width="20" height="14" rx="2" ry="2"
+						<rect
+							x="2"
+							y="3"
+							width="20"
+							height="14"
+							rx="2"
+							ry="2"
 						></rect>
 						<line x1="8" y1="21" x2="16" y2="21"></line>
 						<line x1="12" y1="17" x2="12" y2="21"></line>

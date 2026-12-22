@@ -14,7 +14,7 @@ export const HOME: Metadata = {
 
 export const BLOG: Metadata = {
 	TITLE: "blog",
-	DESCRIPTION: "things I write about.",
+	DESCRIPTION: "posts on software, engineering, and other things i learn.",
 };
 
 export const SOCIALS: Socials = [
@@ -41,9 +41,5 @@ export const SOCIALS: Socials = [
 	{
 		NAME: "discord profile",
 		HREF: "https://discord.com/users/952574663916154960",
-	},
-	{
-		NAME: "linkedin",
-		HREF: "https://www.linkedin.com/in/barbarbar338/",
-	},
+	}
 ];

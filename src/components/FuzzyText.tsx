@@ -2,7 +2,8 @@
 	Installed from https://reactbits.dev/ts/tailwind/
 */
 
-import React, { useEffect, useRef } from "react";
+import type React from "react";
+import { useEffect, useRef } from "react";
 
 interface FuzzyTextProps {
 	text: string;
@@ -25,7 +26,9 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 	baseIntensity = 0.18,
 	hoverIntensity = 0.5,
 }) => {
-	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const canvasRef = useRef<
+		HTMLCanvasElement & { cleanupFuzzyText?: () => void }
+	>(null);
 
 	useEffect(() => {
 		let animationFrameId: number;
@@ -34,9 +37,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 		if (!canvas) return;
 
 		const init = async () => {
-			if (document.fonts?.ready) {
-				await document.fonts.ready;
-			}
+			if (document.fonts?.ready) await document.fonts.ready;
 			if (isCancelled) return;
 
 			const ctx = canvas.getContext("2d");
@@ -50,9 +51,8 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 			const fontSizeStr =
 				typeof fontSize === "number" ? `${fontSize}px` : fontSize;
 			let numericFontSize: number;
-			if (typeof fontSize === "number") {
-				numericFontSize = fontSize;
-			} else {
+			if (typeof fontSize === "number") numericFontSize = fontSize;
+			else {
 				const temp = document.createElement("span");
 				temp.style.fontSize = fontSize;
 				document.body.appendChild(temp);
@@ -60,8 +60,6 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 				numericFontSize = parseFloat(computedSize);
 				document.body.removeChild(temp);
 			}
-
-			console.log("text", text);
 
 			const offscreen = document.createElement("canvas");
 			const offCtx = offscreen.getContext("2d");
@@ -188,7 +186,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 				}
 			};
 
-			(canvas as any).cleanupFuzzyText = cleanup;
+			canvas.cleanupFuzzyText = cleanup;
 		};
 
 		init();
@@ -196,9 +194,8 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 		return () => {
 			isCancelled = true;
 			window.cancelAnimationFrame(animationFrameId);
-			if (canvas && (canvas as any).cleanupFuzzyText) {
-				(canvas as any).cleanupFuzzyText();
-			}
+
+			if (canvas?.cleanupFuzzyText) canvas.cleanupFuzzyText();
 		};
 	}, [
 		text,
